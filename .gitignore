@@ -1,0 +1,17 @@
+# Keep local archive editions & source reports out of Vercel production repo
+index_1.html
+index_2.html
+index_3.html
+index_4.html
+index_5.html
+index_s2_1.html
+index_s2_2.html
+index_s2_3.html
+index_s2_4.html
+index_s2_5.html
+index_s2_final.html
+evaluation_report.md
+evaluation_report_s2.md
+hanoi_travel_report.md
+hanoi_travel_report.pdf
+.vercel
