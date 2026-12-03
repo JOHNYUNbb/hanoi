@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하노이 로드맵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="web/base_pro.css" />
+  <style>
+      :root {
+        --paper: #f6f1e7; --surface: #ffffff; --surface-alt: #efe8da;
+        --ink: #1f1d1a; --ink-2: #4b4740; --ink-muted: #787268;
+        --accent: #a64b2a; --accent-2: #1f4536; --radius: 0px;
+      }
+      .card-img-wrap { height: 220px; }
+  </style>
+</head>
+<body data-default-page="overview">
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" id="brand-home">
+        <span class="brand-title">하노이 로드맵</span>
+        <span class="brand-issue">VOL. 01 · MONOGRAPH</span>
+      </div>
+      <nav class="nav-links" aria-label="카테고리 메뉴">
+        <button class="nav-btn active" data-page="overview">종합</button>
+        <button class="nav-btn" data-page="nightlife">밤문화·KTV</button>
+        <button class="nav-btn" data-page="hotels">호텔</button>
+        <button class="nav-btn" data-page="restaurants">맛집·카페</button>
+        <button class="nav-btn" data-page="markets">야시장</button>
+        <button class="nav-btn" data-page="landmarks">명소</button>
+        <button class="nav-btn" data-page="spas">스파</button>
+        <button class="nav-btn" data-page="shopping">쇼핑·환전</button>
+        <button class="nav-btn" data-page="golf">골프</button>
+        <button class="nav-btn" data-page="daytrips">근교</button>
+        <button class="nav-btn" data-page="toolkit">생존툴킷</button>
+        <button class="nav-btn" data-page="map">지도</button>
+      </nav>
+      <div class="nav-utils">
+        
+        <button class="search-trigger" onclick="openSearchModal()"><span>통합 검색</span><span class="kbd">/</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">EDITION 01 · WARM EDITORIAL MONOGRAPH</div>
+        <h1>하노이 로드맵</h1>
+        <p class="hero-lead">모노클·킨포크의 따뜻한 린넨 페이퍼와 직각 포토 플레이트 문법으로 131개 하노이 핵심 장소와 8대 스마트 여행 편의 도구를 엮었습니다.</p>
+      </div>
+      <div class="hero-index" aria-label="수록 현황">
+        <div class="hero-index-row"><span>01. 밤문화 · 한인 KTV</span><strong>32 SPOTS (KTV 14)</strong></div>
+        <div class="hero-index-row"><span>02. 3사 가격비교 호텔 · 레지던스</span><strong>21 PROPERTIES</strong></div>
+        <div class="hero-index-row"><span>03. 추천 메뉴 TOP 5 맛집 · 카페</span><strong>30 PLACES</strong></div>
+        <div class="hero-index-row"><span>04. 야시장 · 명소 · 스파 · 쇼핑</span><strong>33 LOCATIONS</strong></div>
+        <div class="hero-index-row"><span>05. 명문 골프장 · 근교 투어</span><strong>15 COURSES &amp; TRIPS</strong></div>
+        <div class="hero-index-row"><span>총 수록 · 참고 환율</span><strong>131 SPOTS · 1만동≈540원</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview 빠른 점프 TOC -->
+  <div id="overview-toc" class="toc-bar">
+    <div class="toc-inner">
+      <span style="font-family:var(--font-mono);color:var(--ink-muted);">JUMP:</span>
+      <a class="toc-link" href="#sec-atlas">ATLAS 지도</a>
+      <a class="toc-link" href="#sec-nightlife">01 밤문화·KTV</a>
+      <a class="toc-link" href="#sec-hotels">02 호텔(21)</a>
+      <a class="toc-link" href="#sec-restaurants">03 맛집·카페(30)</a>
+      <a class="toc-link" href="#sec-markets">04 야시장(7)</a>
+      <a class="toc-link" href="#sec-landmarks">05 명소(10)</a>
+      <a class="toc-link" href="#sec-spas">06 스파(8)</a>
+      <a class="toc-link" href="#sec-shopping">07 쇼핑·환전(8)</a>
+      <a class="toc-link" href="#sec-golf">08 골프(9)</a>
+      <a class="toc-link" href="#sec-daytrips">09 근교(6)</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ==================== 종합 (전체보기) ==================== -->
+    <section id="page-overview" class="page-section active">
+      <div id="sec-atlas" class="sec-header">
+        <div>
+          <span class="sec-num">ATLAS / 131 VERIFIED LOCATIONS</span>
+          <h2 class="sec-title">하노이 전체 스팟 통합 지도</h2>
+          <p class="sec-sub">9개 카테고리 131개 장소를 한 지도에서 필터링하고, 핀 클릭으로 3사 호텔 예약 및 구글지도 길찾기로 연결합니다.</p>
+        </div>
+        <button class="btn-link" onclick="switchPage('map')">Split-View 전체 지도로 보기 →</button>
+      </div>
+
+      <div class="map-shell" id="overview-map-wrap">
+        <div class="map-toolbar">
+          <div class="map-legend">
+            <button class="map-filter-btn active" onclick="filterMap('overview-map','all',this)">전체 (131)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','nightlife',this)"><span class="dot" style="background:#a63426"></span>밤문화 (32)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','hotels',this)"><span class="dot" style="background:#1d4e89"></span>호텔 (21)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','restaurants',this)"><span class="dot" style="background:#9a6b24"></span>맛집 (30)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','markets',this)"><span class="dot" style="background:#6b3fa0"></span>야시장 (7)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','landmarks',this)"><span class="dot" style="background:#0f766e"></span>명소 (10)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','spas',this)"><span class="dot" style="background:#be185d"></span>스파 (8)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','shopping',this)"><span class="dot" style="background:#b45309"></span>쇼핑 (8)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','golf',this)"><span class="dot" style="background:#1f4536"></span>골프 (9)</button>
+            <button class="map-filter-btn" onclick="filterMap('overview-map','daytrips',this)"><span class="dot" style="background:#334155"></span>근교 (6)</button>
+          </div>
+        </div>
+        <div id="overview-map" class="map-canvas"></div>
+      </div>
+
+      <div id="sec-nightlife" class="sec-header"><div><span class="sec-num">01 / NIGHTLIFE &amp; KTV</span><h2 class="sec-title">밤문화 &amp; 한인 KTV (32곳)</h2></div><button class="btn-link" onclick="switchPage('nightlife')">가격표 · 필터 보기 →</button></div>
+      <div id="ov-nightlife-grid" class="grid-3"></div>
+
+      <div id="sec-hotels" class="sec-header"><div><span class="sec-num">02 / HOTELS &amp; RESIDENCES</span><h2 class="sec-title">추천 호텔 · 레지던스 (21곳 · 3사 평균가)</h2></div><button class="btn-link" onclick="switchPage('hotels')">가격순 정렬 · 비교 →</button></div>
+      <div id="ov-hotels-grid" class="grid-3"></div>
+
+      <div id="sec-restaurants" class="sec-header"><div><span class="sec-num">03 / DINING &amp; CAFES</span><h2 class="sec-title">대표 레스토랑 &amp; 감성 카페 (30곳 · ★ TOP 5)</h2></div><button class="btn-link" onclick="switchPage('restaurants')">음식별 필터 보기 →</button></div>
+      <div id="ov-restaurants-grid" class="grid-2"></div>
+
+      <div id="sec-markets" class="sec-header"><div><span class="sec-num">04 / NIGHT MARKETS</span><h2 class="sec-title">야시장 &amp; 야간 명소 (7곳)</h2></div><button class="btn-link" onclick="switchPage('markets')">시세표 보기 →</button></div>
+      <div id="ov-markets-grid" class="grid-3"></div>
+
+      <div id="sec-landmarks" class="sec-header"><div><span class="sec-num">05 / LANDMARKS</span><h2 class="sec-title">필수 관광 명소 · 전망대 (10곳)</h2></div><button class="btn-link" onclick="switchPage('landmarks')">전용 페이지 →</button></div>
+      <div id="ov-landmarks-grid" class="grid-3"></div>
+
+      <div id="sec-spas" class="sec-header"><div><span class="sec-num">06 / WELLNESS &amp; SPA</span><h2 class="sec-title">검증된 건전 스파 · 이발소 (8곳)</h2></div><button class="btn-link" onclick="switchPage('spas')">전용 페이지 →</button></div>
+      <div id="ov-spas-grid" class="grid-3"></div>
+
+      <div id="sec-shopping" class="sec-header"><div><span class="sec-num">07 / SHOPPING &amp; EXCHANGE</span><h2 class="sec-title">쇼핑 · 기념품 · 환전 명소 (8곳)</h2></div><button class="btn-link" onclick="switchPage('shopping')">전용 페이지 →</button></div>
+      <div id="ov-shopping-grid" class="grid-3"></div>
+
+      <div id="sec-golf" class="sec-header"><div><span class="sec-num">08 / GOLF COURSES</span><h2 class="sec-title">하노이 명문 골프장 (9곳)</h2></div><button class="btn-link" onclick="switchPage('golf')">비교표 · 부킹 팁 →</button></div>
+      <div id="ov-golf-grid" class="grid-3"></div>
+
+      <div id="sec-daytrips" class="sec-header"><div><span class="sec-num">09 / DAY TRIPS</span><h2 class="sec-title">하노이 근교 투어 (6곳)</h2></div><button class="btn-link" onclick="switchPage('daytrips')">전용 페이지 →</button></div>
+      <div id="ov-daytrips-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== 밤문화 & KTV ==================== -->
+    <section id="page-nightlife" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">01 / NIGHTLIFE &amp; KTV</span><h2 class="sec-title">밤문화 &amp; 한인 KTV 상세 가이드 (32곳)</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>구성 / 기준</th><th>예상 비용 (VND)</th><th>한화 환산 (약)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>소맥 무제한 세트 (2인+)</strong></td><td>2시간 기준, 소주·맥주 무제한 + 과일/마른안주</td><td><strong>인당 100만~150만 동</strong></td><td>약 5.5만~8만 원</td></tr>
+            <tr><td><strong>소맥 무제한 세트 (1인)</strong></td><td>단독 방문 시 (할증 적용)</td><td><strong>150만~200만 동</strong></td><td>약 8만~11만 원</td></tr>
+            <tr><td><strong>양주 세트</strong></td><td>양주 1병 + 맥주/음료 + 안주</td><td><strong>200만~350만 동+</strong></td><td>약 11만~19만 원+</td></tr>
+            <tr><td><strong>테이블 봉사료 (TC)</strong></td><td>2시간 기준 (연장 시 추가)</td><td><strong>인당 50만~60만 동</strong></td><td>약 2.7만~3.3만 원</td></tr>
+            <tr><td><strong>마담 / 웨이터 팁</strong></td><td>테이블·룸당 1회</td><td><strong>마담 50~100만 / 웨이터 20~50만</strong></td><td>약 1만~5.5만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="controls-row">
+        <div class="filter-bar">
+          <button class="filter-chip active" onclick="filterGrid('nightlife-page-grid','data-type','all',this)">전체 (32)</button>
+          <button class="filter-chip" onclick="filterGrid('nightlife-page-grid','data-type','한인 KTV',this)">한인 KTV (14)</button>
+          <button class="filter-chip" onclick="filterGrid('nightlife-page-grid','data-type','클럽',this)">클럽 · 라운지 (6)</button>
+          <button class="filter-chip" onclick="filterGrid('nightlife-page-grid','data-type','루프탑',this)">루프탑 바 (5)</button>
+          <button class="filter-chip" onclick="filterGrid('nightlife-page-grid','data-type','스피이크이지',this)">스피이크이지 · 재즈 (5)</button>
+          <button class="filter-chip" onclick="filterGrid('nightlife-page-grid','data-type','로컬',this)">야장 · 걸즈바 (2)</button>
+        </div>
+      </div>
+      <div id="nightlife-page-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== 호텔 & 숙소 ==================== -->
+    <section id="page-hotels" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">02 / HOTELS &amp; RESIDENCES</span><h2 class="sec-title">하노이 호텔 · 레지던스 (21곳 · 3사 1박 평균가)</h2></div></div>
+      <div class="controls-row">
+        <div class="filter-bar">
+          <button class="filter-chip active" onclick="filterGrid('hotels-page-grid','data-area','all',this)">전체 (21)</button>
+          <button class="filter-chip" onclick="filterGrid('hotels-page-grid','data-area','호안끼엠',this)">호안끼엠</button>
+          <button class="filter-chip" onclick="filterGrid('hotels-page-grid','data-area','미딩',this)">미딩 한인타운</button>
+          <button class="filter-chip" onclick="filterGrid('hotels-page-grid','data-area','쭝화',this)">쭝화</button>
+          <button class="filter-chip" onclick="filterGrid('hotels-page-grid','data-area','서호',this)">서호</button>
+          <button class="filter-chip" onclick="filterGrid('hotels-page-grid','data-area','바딘',this)">바딘</button>
+        </div>
+        <select class="sort-select" onchange="sortHotels(this.value)" aria-label="호텔 정렬">
+          <option value="default">기본 추천순</option>
+          <option value="avg-asc">3사 평균가 낮은순</option>
+          <option value="avg-desc">3사 평균가 높은순</option>
+          <option value="agoda-asc">아고다 최저가순</option>
+          <option value="joiner">조이너 자유 숙소 우선</option>
+        </select>
+      </div>
+      <div id="hotels-page-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== 레스토랑 & 카페 ==================== -->
+    <section id="page-restaurants" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">03 / DINING &amp; CAFES</span><h2 class="sec-title">하노이 레스토랑 &amp; 감성 카페 (30곳 · ★ TOP 5)</h2></div></div>
+      <div class="controls-row">
+        <div class="filter-bar">
+          <button class="filter-chip active" onclick="filterGrid('restaurants-page-grid','data-cat','all',this)">전체 (30)</button>
+          <button class="filter-chip" onclick="filterGrid('restaurants-page-grid','data-cat','쌀국수',this)">쌀국수</button>
+          <button class="filter-chip" onclick="filterGrid('restaurants-page-grid','data-cat','분짜',this)">분짜</button>
+          <button class="filter-chip" onclick="filterGrid('restaurants-page-grid','data-cat','향토',this)">향토·반쎄오</button>
+          <button class="filter-chip" onclick="filterGrid('restaurants-page-grid','data-cat','미슐랭',this)">미슐랭 1스타</button>
+          <button class="filter-chip" onclick="filterGrid('restaurants-page-grid','data-cat','카페',this)">카페·디저트</button>
+          <button class="filter-chip" onclick="filterGrid('restaurants-page-grid','data-cat','한식',this)">미딩 한식·해장</button>
+        </div>
+      </div>
+      <div id="restaurants-page-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== 야시장 / 명소 / 스파 / 쇼핑 / 골프 / 근교 ==================== -->
+    <section id="page-markets" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">04 / NIGHT MARKETS</span><h2 class="sec-title">하노이 야시장 &amp; 야간 명소 (7곳)</h2></div></div>
+      <div id="markets-page-grid" class="grid-3"></div>
+    </section>
+
+    <section id="page-landmarks" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">05 / LANDMARKS</span><h2 class="sec-title">하노이 필수 관광 명소 · 전망대 (10곳)</h2></div></div>
+      <div id="landmarks-page-grid" class="grid-3"></div>
+    </section>
+
+    <section id="page-spas" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">06 / WELLNESS &amp; SPA</span><h2 class="sec-title">검증된 건전 스파 · 마사지 · 이발소 (8곳)</h2></div></div>
+      <div id="spas-page-grid" class="grid-3"></div>
+    </section>
+
+    <section id="page-shopping" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">07 / SHOPPING &amp; EXCHANGE</span><h2 class="sec-title">하노이 쇼핑 · 기념품 · 금은방 환전 (8곳)</h2></div></div>
+      <div id="shopping-page-grid" class="grid-3"></div>
+    </section>
+
+    <section id="page-golf" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">08 / GOLF COURSES</span><h2 class="sec-title">하노이 명문 골프장 (9곳 · 비교함 지원)</h2></div></div>
+      <div class="callout callout-forest">
+        <strong>골프 실전 팁:</strong> 1인 1캐디 기본(캐디팁 18홀 40~50만 동 현금) · 카라티 &amp; 골프바지 필수 · 4인+골프백은 16인승 일일 대절 추천 · 입출국일은 공항 15~20분 거리 BRG 레전드 힐/반트리 최적.
+      </div>
+      <div id="golf-page-grid" class="grid-3"></div>
+    </section>
+
+    <section id="page-daytrips" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">09 / DAY TRIPS</span><h2 class="sec-title">하노이 출발 근교 투어 (6곳)</h2></div></div>
+      <div id="daytrips-page-grid" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== 실전 생존 툴킷 ==================== -->
+    <section id="page-toolkit" class="page-section">
+      <div class="sec-header"><div><span class="sec-num">10 / FIELD SURVIVAL TOOLKIT</span><h2 class="sec-title">하노이 실전 생존 툴킷 (공항 · 환전 · 회화 · 날씨 · 비상연락처)</h2></div></div>
+      <div class="callout callout-forest">
+        <strong>노이바이 공항(T2) 입국 &amp; 환전 핵심:</strong><br/>
+        · 대한민국 일반 여권 <strong>45일 무비자</strong> (잔여 6개월+ 필수). eSIM 사전 등록 추천.<br/>
+        · 그랩 탑승은 T2 1층 도착층 밖 지정 주차장(<strong>P1 또는 P7</strong>). 호객꾼 무시, 앱 번호판 대조 후 탑승.<br/>
+        · 환전은 하쭝 거리 <strong>꾸옥찐 금은방(27-29 Hà Trung, 일요일 휴무)</strong> 원화 5만 원권 신권 직환전 또는 항박 거리 USD $100 신권 추천.
+      </div>
+      <h3 style="font-family:var(--font-serif);margin:18px 0 8px;">베트남어 실전 회화 카드 12선 (클릭 시 폰 화면 제시용 큰 글씨 팝업)</h3>
+      <div id="phrases-grid" class="phrase-grid"></div>
+      <h3 style="font-family:var(--font-serif);margin:24px 0 8px;">하노이 월별 날씨 · 시즌 · 추천 복장 (WMO 평년)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>월</th><th>최저 / 최고</th><th>강수량</th><th>시즌</th><th>특징 및 추천 복장</th></tr></thead>
+          <tbody id="weather-tbody"></tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>비상 연락처 (24시간):</strong> 주베트남 대한민국 대사관 대표 <code>+84-24-3771-0404</code> / 긴급 <code>+84-90-402-6126</code> / 영사콜센터 <code>+82-2-3210-0404</code> · 베트남 현지 경찰 <code>113</code> · 소방 <code>114</code> · 구급 <code>115</code>
+      </div>
+    </section>
+
+    <!-- ==================== 종합 지도 (Split-View 지원) ==================== -->
+    <section id="page-map" class="page-section">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">ATLAS / SPLIT-VIEW CONCIERGE</span>
+          <h2 class="sec-title">하노이 131개 스팟 인터랙티브 종합 지도</h2>
+        </div>
+        <button class="btn" onclick="toggleMapSplit(this)">전체 지도만 보기</button>
+      </div>
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="map-legend">
+            <button class="map-filter-btn active" onclick="filterMap('full-map','all',this)">전체 (131)</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','nightlife',this)"><span class="dot" style="background:#a63426"></span>밤문화</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','hotels',this)"><span class="dot" style="background:#1d4e89"></span>호텔</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','restaurants',this)"><span class="dot" style="background:#9a6b24"></span>맛집</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','markets',this)"><span class="dot" style="background:#6b3fa0"></span>야시장</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','landmarks',this)"><span class="dot" style="background:#0f766e"></span>명소</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','spas',this)"><span class="dot" style="background:#be185d"></span>스파</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','shopping',this)"><span class="dot" style="background:#b45309"></span>쇼핑</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','golf',this)"><span class="dot" style="background:#1f4536"></span>골프</button>
+            <button class="map-filter-btn" onclick="filterMap('full-map','daytrips',this)"><span class="dot" style="background:#334155"></span>근교</button>
+          </div>
+        </div>
+        <div id="map-split-body" class="map-split-body">
+          <aside id="split-list" class="split-list"></aside>
+          <div id="full-map" class="map-canvas tall"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Utility Dock -->
+  <div class="utility-dock">
+    <button class="dock-btn" onclick="openTripDrawer()">내 일정 (<span id="dock-trip-count">0</span>)</button>
+    <button class="dock-btn secondary" onclick="toggleToolkit()">환율 · 흥정 · 팁</button>
+    <button class="dock-btn secondary" onclick="openChecklistModal()">체크리스트</button>
+    <button class="dock-btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 맨 위로</button>
+  </div>
+
+  <!-- Floating Toolkit Panel -->
+  <div id="toolkit-panel" class="toolkit-panel">
+    <div class="toolkit-head">
+      <span>하노이 실시간 계산기</span>
+      <button style="background:none;border:none;color:inherit;cursor:pointer;" onclick="toggleToolkit()">✕</button>
+    </div>
+    <div class="toolkit-tabs">
+      <button class="toolkit-tab active" onclick="switchToolkitTab('tk-fx',this)">환율</button>
+      <button class="toolkit-tab" onclick="switchToolkitTab('tk-haggle',this)">야시장 흥정</button>
+      <button class="toolkit-tab" onclick="switchToolkitTab('tk-tip',this)">팁·1/N</button>
+    </div>
+    <div class="toolkit-body">
+      <div id="tk-fx" class="toolkit-pane active">
+        <label>기준 환율 (10,000 VND = KRW)</label>
+        <input id="fx-rate" class="tk-input" type="number" value="540" oninput="syncFx('vnd')" />
+        <label>베트남 동 (VND)</label>
+        <input id="fx-vnd" class="tk-input" type="number" value="100000" oninput="syncFx('vnd')" />
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+          <button class="btn" onclick="quickVnd(50000)">5만</button>
+          <button class="btn" onclick="quickVnd(100000)">10만</button>
+          <button class="btn" onclick="quickVnd(500000)">50만</button>
+          <button class="btn" onclick="quickVnd(1000000)">100만</button>
+        </div>
+        <label>한국 원 (KRW)</label>
+        <input id="fx-krw" class="tk-input" type="number" value="5400" oninput="syncFx('krw')" />
+      </div>
+      <div id="tk-haggle" class="toolkit-pane">
+        <label>상인 첫 호가 (VND)</label>
+        <input id="haggle-ask" class="tk-input" type="number" value="250000" oninput="calcHaggle()" />
+        <div id="haggle-out"></div>
+      </div>
+      <div id="tk-tip" class="toolkit-pane">
+        <label>총 팁/정산 금액 (VND)</label>
+        <input id="tip-total" class="tk-input" type="number" value="500000" oninput="calcTipSplit()" />
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+          <button class="btn" onclick="addTipPreset(450000)">+캐디 45만</button>
+          <button class="btn" onclick="addTipPreset(100000)">+스파 10만</button>
+          <button class="btn" onclick="addTipPreset(500000)">+마담 50만</button>
+          <button class="btn" onclick="document.getElementById('tip-total').value=0;calcTipSplit();">초기화</button>
+        </div>
+        <label>인원수 (명)</label>
+        <input id="tip-ppl" class="tk-input" type="number" value="2" min="1" oninput="calcTipSplit()" />
+        <div id="tip-out" style="padding:8px 0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Floating Bar -->
+  <div id="compare-bar" class="compare-bar">
+    <span id="compare-bar-text">비교함</span>
+    <button class="btn btn-primary" style="background:var(--accent);border-color:var(--accent);" onclick="openCompareModal()">나란히 비교하기</button>
+    <button class="btn" onclick="clearCompare()">초기화</button>
+  </div>
+
+  <!-- Trip Planner Slide Drawer -->
+  <div id="trip-drawer" class="drawer-backdrop">
+    <div class="drawer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);">내 하노이 여행 일정표</h3>
+        <button class="btn" onclick="closeTripDrawer()">닫기</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="autoAssignDays()">권역별 Day 1~4 자동 배분</button>
+        <button class="btn" onclick="copyTripText()">카톡 텍스트 복사</button>
+        <button class="btn" onclick="window.print()">인쇄 / PDF</button>
+      </div>
+      <div id="trip-list-body"></div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="search-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:680px;">
+      <button class="modal-close" onclick="closeSearchModal()">✕</button>
+      <h3 style="font-family:var(--font-serif);margin-bottom:10px;">전체 131개 스팟 · 메뉴 통합 검색</h3>
+      <input id="global-search-input" class="tk-input" type="text" placeholder="장소명, 메뉴명(예: 에그커피, 분짜, 박카스, 롱비엔, 미딩) 입력..." oninput="runGlobalSearch(this.value)" />
+      <div id="search-results" style="max-height:55vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePreviewModal()">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="vn-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:680px;">
+      <button class="modal-close" onclick="closeVnModal()">✕</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-family:var(--font-serif);">현지 제시용 베트남어 큰 글씨 카드</strong>
+        <button class="btn" onclick="toggleVnContrast()">야간 고대비 전환</button>
+      </div>
+      <div id="vn-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="compare-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCompareModal()">✕</button>
+      <h3 style="font-family:var(--font-serif);margin-bottom:12px;">나란히 상세 비교</h3>
+      <div id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="checklist-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:640px;">
+      <button class="modal-close" onclick="closeChecklistModal()">✕</button>
+      <h3 style="font-family:var(--font-serif);margin-bottom:12px;">하노이 출발 전 체크리스트</h3>
+      <div id="checklist-progress" style="margin-bottom:14px;"></div>
+      <div id="checklist-items"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>HANOI DOSSIER v1 · Warm Editorial Monograph</span>
+    <span>131 Verified Locations · Anti-AI-Slop Editorial Architecture</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="web/data.js"></script>
+  <script src="web/data_extra.js"></script>
+  <script src="web/app_pro.js"></script>
+</body>
+</html>
